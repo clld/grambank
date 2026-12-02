@@ -26,9 +26,11 @@ def iter_trees(families):  # pragma: no cover
 
 def main(args):  # pragma: no cover
     cldf = args.cldf
-    nsheets = input('Sheets to load [int]: ') or None
-    if nsheets:
-        nsheets = int(nsheets)
+    nsheets = None
+    if not args.assume_yes:
+        nsheets = input('Sheets to load [int]: ') or None
+        if nsheets:
+            nsheets = int(nsheets)
 
     dataset = models.Grambank(
         id=grambank.__name__,
@@ -37,7 +39,7 @@ def main(args):  # pragma: no cover
         publisher_name="Max Planck Institute for Evolutionary Anthropology",
         publisher_place="Leipzig",
         publisher_url="https://www.eva.mpg.de",
-        license="http://creativecommons.org/licenses/by/4.0/",
+        license="https://creativecommons.org/licenses/by/4.0/",
         domain='grambank.clld.org',
         contact='grambank_admin@eva.mpg.de',
         jsondata={
