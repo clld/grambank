@@ -40,7 +40,6 @@ Homepage = "https://github.com/clld/grambank"
 [project.optional-dependencies]
 initdb = [
     "clld[initdb]",
-    "pyglottolog",
     "ete3",
     "numpy",
 ]
