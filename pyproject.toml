@@ -41,6 +41,7 @@ Homepage = "https://github.com/clld/grambank"
 initdb = [
     "clld[initdb]",
     "ete3",
+    "six",
     "numpy",
 ]
 dev = [
