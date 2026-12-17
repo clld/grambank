@@ -49,7 +49,7 @@ class GrambankGeoJsonParameter(GeoJsonParameter):
                 v.valueset for v in query.options(
                     joinedload(Value.valueset).joinedload(ValueSet.values),
                     joinedload(Value.valueset, ValueSet.language))]
-        return self.get_query(ctx, req)
+        return DBSession.query(ValueSet).filter(ValueSet.parameter == ctx).options(joinedload(ValueSet.language), joinedload(ValueSet.values).joinedload(Value.valueset))
 
     def feature_properties(self, ctx, req, valueset):
         # use language names as tool tips for parameters with a closed domain
